@@ -369,8 +369,30 @@ body.home-page .hero{
 body.home-page .hero::before{background:none}
 body.home-page .hero .hero-description{padding-bottom:44px}
 
-/* Match the music bar to the header buttons. */
-body.home-page .genre-strip{background:#bd202b;color:#fff}
+/* Scroll the genres while keeping the red bar in place. */
+body.home-page .genre-strip{
+ justify-content:flex-start;overflow:hidden;padding-inline:0;
+ background:#bd202b;color:#fff;
+}
+.genre-track{
+ display:flex;flex:none;width:max-content;
+ animation:scroll-genres 24s linear infinite;
+}
+.genre-group{
+ display:flex;flex:none;align-items:center;justify-content:space-around;
+ min-width:100vw;gap:clamp(12px,2vw,32px);
+ padding-inline:clamp(12px,2vw,32px);white-space:nowrap;
+}
+body.home-page .genre-group i:last-child{display:inline}
+@keyframes scroll-genres{
+ to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .genre-track{width:100%;animation:none}
+ .genre-group{min-width:0;width:100%;flex-wrap:wrap}
+ .genre-group[aria-hidden="true"]{display:none}
+ body.home-page .genre-group i:last-child{display:none}
+}
 
 /* Keep the stage details inside the individual portraits only. */
 body.home-page #members{background:#101012 url('assets/band-bios-charcoal-smoke.webp') center/100% 100% no-repeat}
