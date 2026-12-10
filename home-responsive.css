@@ -312,22 +312,26 @@ body.home-page .hero:has(.hero-still.is-visible) .hero-shade{opacity:0}
  body.home-page .hero .opening-script{position:relative;top:8px;left:12px}
 }
 
-/* Keep the portrait opaque over both outer arms; fade only the empty image edges. */
+/* Frame the narrower, 5:4 portrait with the opening curtain. */
+body.home-page .hero{
+ --ending-photo-scale:.64;
+ --ending-photo-height:calc(80vw * var(--ending-photo-scale));
+}
 body.home-page .hero > picture{
- position:absolute;inset:0 0 auto;height:56.25vw;z-index:0;pointer-events:none;
- background:linear-gradient(#03060dd6,#03060dd6),url('assets/continuous-curtain-v224.png') center/cover no-repeat;
+ position:absolute;inset:0 0 auto;margin-inline:auto;
+ width:calc(100% * var(--ending-photo-scale));height:var(--ending-photo-height);
+ z-index:0;pointer-events:none;
  opacity:0;transition:opacity .8s ease;
 }
 body.home-page .hero:has(.hero-still.is-visible) > picture{opacity:1}
 body.home-page .hero > picture .hero-still{
- inset:0 auto auto 50%;width:auto;height:100%;max-width:100%;aspect-ratio:auto;
- transform:translateX(-50%);object-fit:contain;object-position:center;
- background:transparent!important;
- -webkit-mask-image:linear-gradient(to right,transparent,#000 .4%,#000 99.6%,transparent)!important;
- mask-image:linear-gradient(to right,transparent,#000 .4%,#000 99.6%,transparent)!important;
+ inset:0;width:100%;height:100%;aspect-ratio:auto;
+ object-fit:cover;object-position:center 12%;background:transparent;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent);
+ mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent);
 }
-@media(min-width:1001px) and (hover:hover) and (pointer:fine){
- body.home-page .hero > picture{height:var(--opening-media-height)}
+body.home-page .hero:has(.hero-still.is-visible) .hero-copy{
+ padding-top:var(--ending-photo-height);
 }
 
 /* Subtle side drapes also frame the opening motion, fading into the picture. */
@@ -354,7 +358,7 @@ body.home-page .hero:has(.hero-still.is-visible) .hero-description{
 /* Anchor the ending logo directly to the lower-right edge on every screen. */
 body.home-page .hero:has(.hero-still.is-visible) .hero-headline h1{position:static}
 body.home-page .hero:has(.hero-still.is-visible) .hero-logo{
- position:absolute;top:calc(var(--opening-media-height) + 31px);right:calc(3% - 5px);bottom:auto;left:auto;
+ position:absolute;top:calc(var(--ending-photo-height) + 31px);right:calc(3% - 5px);bottom:auto;left:auto;
  width:17%;max-width:260px;height:auto;margin:0;transform:none;
 }
 
@@ -362,7 +366,6 @@ body.home-page .hero:has(.hero-still.is-visible) .hero-logo{
 body.home-page .hero{
  background:linear-gradient(#03060dd6,#03060dd6),url('assets/continuous-curtain-v224.png') center/cover no-repeat;
 }
-body.home-page .hero > picture{background:transparent}
 body.home-page .hero::before{background:none}
 body.home-page .hero .hero-description{padding-bottom:44px}
 
